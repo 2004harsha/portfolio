@@ -59,6 +59,9 @@ li{margin-bottom:6px}
 @media(hover:none){.card img{opacity:.55}.card p{color:rgba(255,255,255,.8)}}
 .stat{font:12px/1.6 var(--mono);color:var(--faint);margin-bottom:auto;padding-bottom:40px}
 h3{font:400 30px/1.2 var(--serif);letter-spacing:-.5px;color:#fff;margin-bottom:8px}
+.card h3::after{content:"\2197";display:inline-block;font:400 15px/1 var(--mono);color:var(--faint);margin-left:10px;vertical-align:middle;transition:transform .3s,color .3s}
+.card:hover h3::after,.card:focus-visible h3::after{color:#fff;transform:translate(2px,-2px)}
+.card:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .card p{font-size:14px;line-height:23px;color:var(--dim)}
 .card .tech{font:12px/1.6 var(--mono);color:var(--faint);margin-top:14px}
 dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;font-size:15px;line-height:26px;margin-top:4px}
@@ -136,8 +139,8 @@ draw(0);requestAnimationFrame(step);setTimeout(end,8000);
 </section>
 
 <section><h2>Projects</h2><div class="cards">
-<article class="card"><img src="images/bizquery.jpg" alt=""><p class="stat">99% accuracy on 360 answerable test questions</p><h3>BizQuery</h3><p>Answers questions from PDF and Word files and shows the source. The right passage ranks first 95% of the time, up from 31%, in under 0.2 seconds.</p><p class="tech">Python, RAG, FAISS, Hugging Face, Streamlit</p></article>
-<article class="card"><img src="images/helioscan.jpg" alt=""><p class="stat">95.5% of faulty panels caught, 94.4% precision, on 117 unseen images</p><h3>HelioScan</h3><p>Detects solar panel faults from photos, with a heatmap and repair priority for each. The model runs in the browser at zero server cost, cut from 46 MB to 22 MB.</p><p class="tech">PyTorch, ResNet-18, FastAPI, JavaScript, ONNX</p></article>
+<a class="card" href="https://biz-query.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="BizQuery — open live site in a new tab"><img src="images/bizquery.jpg" alt=""><p class="stat">99% accuracy on 360 answerable test questions</p><h3>BizQuery</h3><p>Answers questions from PDF and Word files and shows the source. The right passage ranks first 95% of the time, up from 31%, in under 0.2 seconds.</p><p class="tech">Python, RAG, FAISS, Hugging Face, Streamlit</p></a>
+<a class="card" href="https://helio-scan-jvqc.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="HelioScan — open live site in a new tab"><img src="images/helioscan.jpg" alt=""><p class="stat">95.5% of faulty panels caught, 94.4% precision, on 117 unseen images</p><h3>HelioScan</h3><p>Detects solar panel faults from photos, with a heatmap and repair priority for each. The model runs in the browser at zero server cost, cut from 46 MB to 22 MB.</p><p class="tech">PyTorch, ResNet-18, FastAPI, JavaScript, ONNX</p></a>
 </div></section>
 
 <section><h2>Skills</h2><dl>
