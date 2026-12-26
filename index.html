@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsha M Purohit</title>
+<meta name="description" content="Harsha M Purohit, software engineer in Bengaluru building full-stack platforms and production AI systems.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harsha M Purohit">
+<meta property="og:description" content="Software engineer in Bengaluru building full-stack platforms and production AI systems.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7'/><text x='16' y='24' font-family='Georgia,serif' font-size='23' fill='white' text-anchor='middle'>H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--serif:"Instrument Serif",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.52)}
+html{background:#000;color-scheme:dark}
+body{font:400 16px/1.5 Geist,system-ui,sans-serif;color:#e5e5e5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1024px;margin:auto;padding:32px 48px 64px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px}
+h1{font:400 60px/1 var(--serif);letter-spacing:-1.5px;color:#fff}
+.clock{display:flex;font:16px/16px var(--mono);color:var(--faint);padding-bottom:8px}
+.clock i{font-style:normal;padding:0 2px}
+.d{height:16px;overflow:hidden}
+.d span{display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.d b{display:block;font-weight:400;height:16px}
+.intro{font-size:17px;line-height:32px;color:var(--dim)}
+.links{display:flex;align-items:center;gap:20px;margin-top:12px;color:rgba(255,255,255,.8)}
+.links a{display:flex;padding:2px 0;font-size:15px;transition:color .2s}
+.links a:hover{color:#fff}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{margin-top:32px}
+h2{font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.row{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 0;cursor:pointer}
+.row:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.name{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:500;color:#fff}
+.name svg{flex:none;transition:transform .3s}
+[aria-expanded=true] svg{transform:rotate(90deg)}
+.date{font:12px var(--mono);letter-spacing:-.3px;color:var(--faint);white-space:nowrap}
+.panel{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .3s,visibility .42s}
+[aria-expanded=true]+.panel{grid-template-rows:1fr;visibility:visible;opacity:1}
+.panel>div{min-height:0;overflow:hidden}
+.role{font-size:14px;color:rgba(255,255,255,.8);padding:6px 0 8px}
+ul{padding-left:20px;font-size:15px;line-height:26px;color:var(--dim)}
+li{margin-bottom:6px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.card{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:32px;min-height:300px;display:flex;flex-direction:column;transition:border-color .3s,background .3s}
+.card{position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.card>*{position:relative;z-index:2}
+.card img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .5s}
+.card::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.72) 55%,rgba(0,0,0,.82))}
+.card p{transition:color .5s}
+@media(hover:hover){.card:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}.card:hover img{opacity:1;transform:scale(1.05)}.card:hover p{color:rgba(255,255,255,.88)}}
+@media(hover:none){.card img{opacity:.55}.card p{color:rgba(255,255,255,.8)}}
+.stat{font:12px/1.6 var(--mono);color:var(--faint);margin-bottom:auto;padding-bottom:40px}
+h3{font:400 30px/1.2 var(--serif);letter-spacing:-.5px;color:#fff;margin-bottom:8px}
+.card p{font-size:14px;line-height:23px;color:var(--dim)}
+.card .tech{font:12px/1.6 var(--mono);color:var(--faint);margin-top:14px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;font-size:15px;line-height:26px;margin-top:4px}
+dt{color:#fff}dd{color:var(--dim)}
+.edu{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.edu+p{font-size:15px;color:var(--dim)}
+@media(max-width:700px){
+.wrap{padding:28px 24px 48px}
+h1{font-size:42px;letter-spacing:-1px}.clock{font-size:13px;padding-bottom:3px}
+.intro{font-size:16px;line-height:28px}
+.cards,dl{grid-template-columns:1fr}dl{gap:0}dd{margin-bottom:10px}
+.card{padding:24px;min-height:0}
+.edu{flex-direction:column;gap:2px}
+}
+#intro{position:fixed;inset:0;z-index:10;width:100%;height:100%}
+.intro{overflow:hidden}
+.intro .wrap{transform:scale(var(--z,.82));transform-origin:50% 50vh}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+// Opening animation: white "Harsha" zooms in until the page shows through the letters
+(()=>{
+// Skipped for visitors who turned on Reduce Motion; add ?intro to the address to play it anyway
+if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!new URLSearchParams(location.search).has('intro'))return;
+const word=new Path2D('M34 0Q19 0 19 -11Q19 -20 32 -23L55 -27Q76 -31 82 -38Q89 -45 89 -66V-654Q89 -675 82 -682Q76 -689 55 -693L32 -697Q19 -700 19 -709Q19 -720 34 -720H217Q232 -720 232 -708Q232 -699 221 -697L194 -693Q173 -690 166 -682Q160 -674 160 -653V-402Q160 -388 174 -388H372Q386 -388 386 -402V-653Q386 -674 380 -682Q373 -690 352 -693L325 -697Q314 -699 314 -708Q314 -720 329 -720H512Q527 -720 527 -709Q527 -700 514 -697L491 -693Q470 -689 464 -682Q457 -675 457 -654V-66Q457 -45 464 -38Q470 -31 491 -27L514 -23Q527 -20 527 -11Q527 0 512 0H329Q314 0 314 -12Q314 -21 325 -23L352 -27Q373 -30 380 -38Q386 -46 386 -67V-344Q386 -358 372 -358H174Q160 -358 160 -344V-67Q160 -46 166 -38Q173 -30 194 -27L221 -23Q232 -21 232 -12Q232 0 217 0ZM641 9Q599 9 572 -18Q545 -44 545 -88Q545 -131 572 -170Q599 -208 646 -239Q693 -270 753 -289Q766 -293 766 -306V-397Q766 -445 751 -466Q736 -486 710 -486Q685 -486 664 -464Q644 -441 635 -388Q630 -356 614 -342Q597 -327 580 -327Q552 -327 552 -355Q552 -384 568 -412Q585 -441 612 -464Q639 -488 671 -502Q703 -516 735 -516Q834 -516 834 -401V-95Q834 -53 855 -53Q868 -53 879 -70Q890 -88 890 -130Q890 -146 903 -146Q915 -146 915 -129Q915 -56 890 -24Q864 9 832 9Q808 9 794 -10Q780 -30 775 -57Q774 -67 766 -68Q759 -68 752 -58Q728 -25 703 -8Q678 9 641 9ZM668 -37Q694 -37 716 -56Q738 -74 752 -105Q766 -136 766 -175V-248Q766 -267 745 -259Q684 -237 650 -198Q617 -160 617 -106Q617 -37 668 -37ZM1049 -446Q1090 -516 1148 -516Q1181 -516 1197 -496Q1213 -477 1213 -453Q1213 -434 1204 -422Q1194 -410 1174 -410Q1158 -410 1150 -418Q1143 -425 1138 -435Q1134 -445 1128 -452Q1122 -460 1108 -460Q1090 -460 1074 -438Q1058 -417 1048 -381Q1037 -345 1037 -299V-67Q1037 -46 1044 -37Q1050 -28 1071 -26L1098 -23Q1109 -21 1109 -12Q1109 0 1094 0H925Q910 0 910 -11Q910 -20 923 -23L935 -25Q956 -29 962 -38Q969 -46 969 -67V-403Q969 -421 964 -428Q958 -434 944 -436L923 -439Q910 -440 910 -450Q910 -458 926 -461Q957 -466 974 -477Q990 -488 1008 -504Q1017 -513 1023 -513Q1032 -513 1032 -501V-447Q1032 -440 1038 -438Q1044 -437 1049 -446ZM1319 9Q1296 9 1270 4Q1244 -2 1228 -10Q1219 -15 1219 -27L1216 -139Q1216 -156 1229 -156Q1240 -156 1244 -140Q1261 -69 1286 -43Q1310 -17 1345 -17Q1374 -17 1393 -40Q1412 -62 1412 -102Q1412 -142 1390 -173Q1368 -204 1316 -241Q1264 -276 1240 -312Q1216 -347 1216 -389Q1216 -446 1256 -481Q1296 -516 1362 -516Q1382 -516 1401 -512Q1420 -507 1435 -497Q1444 -491 1444 -481L1446 -371Q1446 -356 1434 -356Q1427 -356 1424 -360Q1421 -365 1419 -372Q1399 -437 1379 -462Q1359 -488 1330 -488Q1304 -488 1287 -470Q1270 -452 1270 -425Q1270 -390 1291 -364Q1312 -338 1367 -300Q1417 -264 1442 -222Q1468 -181 1468 -132Q1468 -68 1427 -30Q1386 9 1319 9ZM1498 0Q1486 0 1486 -11Q1486 -21 1497 -23L1511 -25Q1532 -28 1538 -37Q1545 -46 1545 -67V-640Q1545 -658 1540 -664Q1534 -671 1520 -673L1499 -676Q1488 -678 1488 -688Q1488 -698 1499 -700Q1527 -706 1546 -714Q1565 -722 1578 -730Q1594 -740 1602 -740Q1613 -740 1613 -724V-459Q1613 -450 1619 -448Q1625 -447 1634 -455Q1672 -490 1701 -503Q1730 -516 1762 -516Q1809 -516 1836 -484Q1863 -453 1863 -392V-67Q1863 -46 1870 -38Q1876 -29 1897 -26L1919 -23Q1930 -21 1930 -11Q1930 0 1918 0H1750Q1736 0 1736 -11Q1736 -21 1747 -23L1761 -25Q1782 -28 1788 -37Q1795 -46 1795 -67V-381Q1795 -430 1777 -450Q1759 -470 1726 -470Q1694 -470 1668 -452Q1643 -433 1628 -402Q1613 -372 1613 -335V-67Q1613 -46 1620 -37Q1626 -28 1647 -26L1674 -23Q1685 -21 1685 -11Q1685 0 1673 0ZM2036 9Q1994 9 1967 -18Q1940 -44 1940 -88Q1940 -131 1967 -170Q1994 -208 2041 -239Q2088 -270 2148 -289Q2161 -293 2161 -306V-397Q2161 -445 2146 -466Q2131 -486 2105 -486Q2080 -486 2060 -464Q2039 -441 2030 -388Q2025 -356 2008 -342Q1992 -327 1975 -327Q1947 -327 1947 -355Q1947 -384 1964 -412Q1980 -441 2007 -464Q2034 -488 2066 -502Q2098 -516 2130 -516Q2229 -516 2229 -401V-95Q2229 -53 2250 -53Q2263 -53 2274 -70Q2285 -88 2285 -130Q2285 -146 2298 -146Q2310 -146 2310 -129Q2310 -56 2284 -24Q2259 9 2227 9Q2203 9 2189 -10Q2175 -30 2170 -57Q2169 -67 2162 -68Q2154 -68 2147 -58Q2123 -25 2098 -8Q2073 9 2036 9ZM2063 -37Q2089 -37 2111 -56Q2133 -74 2147 -105Q2161 -136 2161 -175V-248Q2161 -267 2140 -259Q2079 -237 2046 -198Q2012 -160 2012 -106Q2012 -37 2063 -37Z'),X0=19,X1=2310,H=740,AX=1003,AY=-183;
+const root=document.documentElement,cv=document.createElement('canvas'),g=cv.getContext('2d');
+cv.id='intro';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);root.classList.add('intro');
+const bez=(a,b,c,d)=>x=>{if(x<=0)return 0;if(x>=1)return 1;let l=0,h=1,t=x;const f=(p,q,t)=>3*p*t*(1-t)**2+3*q*t*t*(1-t)+t**3;for(let i=0;i<24;i++){t=(l+h)/2;f(a,c,t)<x?l=t:h=t}return f(b,d,t)};
+const soft=bez(.22,.08,.25,1),sine=bez(.37,0,.63,1),zoom=bez(.45,.02,.14,1);
+let start,done=false;
+const end=()=>{if(done)return;done=true;cv.remove();root.classList.remove('intro');root.style.removeProperty('--z')};
+const draw=ms=>{
+const r=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+const at=(from,len,ease)=>ease((ms-from)/len);
+const fade=at(0,1350,soft),z=at(1200,3200,zoom),white=1-at(1200,3200,sine),back=at(1200,2600,sine),out=at(3600,900,soft);
+const w0=Math.min(420,w*.72),s0=w0/(X1-X0),s=s0+(100*w0-w0)*z/(X1-X0);
+root.style.setProperty('--z',.82+.18*z);
+g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,cv.width,cv.height);
+g.fillStyle=`rgba(0,0,0,${1-back})`;g.fillRect(0,0,cv.width,cv.height);
+g.setTransform(s*r,0,0,s*r,(w/2+(AX-(X0+X1)/2)*s0-AX*s)*r,(h/2+(AY+H/2)*s0-AY*s)*r);
+g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.fill(word);
+const v=Math.round(255*fade);g.globalCompositeOperation='source-over';g.fillStyle=`rgba(${v},${v},${v},${white})`;g.fill(word);
+cv.style.opacity=1-out;
+};
+const step=now=>{if(done)return;start??=now;const ms=now-start;if(ms>=4500)return end();draw(ms);requestAnimationFrame(step)};
+draw(0);requestAnimationFrame(step);setTimeout(end,8000);
+})();
+</script>
+<div class="wrap">
+<header><h1>Harsha M Purohit</h1><div class="clock" role="img" aria-label="Current time in Bengaluru" title="Bengaluru time"></div></header>
+<main>
+<p class="intro">Hey, I’m Harsha. I build full-stack platforms and production AI systems, end to end. Right now that’s a website builder for 500+ institutions at Edmingle, in Bengaluru.</p>
+<nav class="links" aria-label="Contact">
+<a href="resume.pdf" target="_blank" aria-label="Resume"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg></a>
+<a href="https://github.com/2004harsha" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.500.080-1.250-.270-2.480-1-3.500.280-1.150.280-2.350 0-3.500 0 0-1 0-3 1.500-2.640-.5-5.360-.5-8 0C6 2 5 2 5 2c-.3 1.150-.3 2.350 0 3.500A5.400 5.400 0 0 0 4 9c0 3.500 3 5.500 6 5.500-.390.490-.680 1.050-.850 1.650S8.930 17.380 9 18v4M9 18c-4.510 2-5-2-7-2"/></svg></a>
+<a href="https://x.com/PurohitHar38528" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 3h4l12 18h-4zM4 21l6.800-7.500M20 3l-6.800 7.500"/></svg></a>
+<a href="https://linkedin.com/in/harsha-purohit" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+</nav>
+
+<section><h2>Experience</h2>
+<button class="row" aria-expanded="true"><span class="name">Edmingle <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span><span class="date">Jul 2026 - Present</span></button>
+<div class="panel"><div><p class="role">Software Engineer</p><ul>
+<li>Building a multi-tenant website builder for 500+ institutions, with branded sites managed centrally across sub-organizations</li>
+<li>Developing a React drag-and-drop editor with Node.js APIs that compiles pages into Liquid templates stored on AWS S3</li>
+<li>Designing a Next.js rendering pipeline with CDN delivery, S3 page caching, Redis-backed dynamic content and cache revalidation</li></ul></div></div>
+<button class="row" aria-expanded="false"><span class="name">Edmingle (Intern) <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span><span class="date">Jan 2026 - Jul 2026</span></button>
+<div class="panel"><div><p class="role">Software Engineering Intern</p><ul>
+<li>Developed a multi-agent Socratic AI tutor with reasoning, guardrail and tool-calling agents for an LMS serving 1M+ users</li>
+<li>Implemented hybrid dense, sparse and BM25 retrieval over video and PDF content with Qdrant and Redis caching</li>
+<li>Built AI assessment generation and evaluation pipelines processing 100K+ documents daily, plus a Sarvam-powered voice interviewer</li>
+<li>Integrated Groq, OpenAI and AWS Bedrock through LiteLLM, with Langfuse observability and FastAPI services on EC2</li></ul></div></div>
+</section>
+
+<section><h2>Projects</h2><div class="cards">
+<article class="card"><img src="images/bizquery.jpg" alt=""><p class="stat">99% accuracy on 360 answerable test questions</p><h3>BizQuery</h3><p>Answers questions from PDF and Word files and shows the source. The right passage ranks first 95% of the time, up from 31%, in under 0.2 seconds.</p><p class="tech">Python, RAG, FAISS, Hugging Face, Streamlit</p></article>
+<article class="card"><img src="images/helioscan.jpg" alt=""><p class="stat">95.5% of faulty panels caught, 94.4% precision, on 117 unseen images</p><h3>HelioScan</h3><p>Detects solar panel faults from photos, with a heatmap and repair priority for each. The model runs in the browser at zero server cost, cut from 46 MB to 22 MB.</p><p class="tech">PyTorch, ResNet-18, FastAPI, JavaScript, ONNX</p></article>
+</div></section>
+
+<section><h2>Skills</h2><dl>
+<dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL</dd>
+<dt>Web</dt><dd>React, Next.js, Node.js, Express.js, FastAPI, REST APIs, WebSockets</dd>
+<dt>AI engineering</dt><dd>LangChain, LangGraph, RAG, LiteLLM, Langfuse, vector databases</dd>
+<dt>Cloud and tools</dt><dd>AWS (S3, EC2, Bedrock), Redis, Qdrant, Docker, Git, Linux</dd></dl></section>
+
+<section><h2>Education</h2><div class="edu"><span class="name">RV Institute of Technology and Management</span><span class="date">2022 - 2026</span></div><p>B.E. in Information Science and Engineering, CGPA 8.4</p></section>
+</main>
+</div>
+<script>
+document.querySelectorAll('.row').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+const c=document.querySelector('.clock'),col='<div class="d"><span>'+[...'0123456789'].map(n=>`<b>${n}</b>`).join('')+'</span></div>';
+c.innerHTML=[col+col,col+col,col+col].join('<i>:</i>');
+const s=c.querySelectorAll('span'),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const tick=()=>[...f.format(new Date()).replace(/\D/g,'')].forEach((n,i)=>s[i].style.transform=`translateY(-${n*16}px)`);
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
